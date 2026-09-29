@@ -3,9 +3,8 @@
 This repository contains a reproducible feasibility experiment for EmaC
 on the AWS Application Signals fork of Spring PetClinic.
 
-The full parallel study is defined in
-[`.github/workflows/emac-petclinic-poc.yml`](.github/workflows/emac-petclinic-poc.yml).
-By default a dispatch runs one pilot pair only. The confirmatory input explicitly
+The workflow definitions are included in the downloaded code. By default a
+dispatch runs one pilot pair only. The confirmatory input explicitly
 enables twenty isolated pair-level jobs after a valid pilot; it is never launched
 implicitly by a pilot-only dispatch.
 
