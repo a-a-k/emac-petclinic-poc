@@ -1,0 +1,832 @@
+{
+  "conditionOrder": [
+    "treatment",
+    "control"
+  ],
+  "conditions": {
+    "control": {
+      "ablations": {
+        "baseModelVersion": "a594c8a16283d8ca732f20440347f81fb421aa03b5ff41918613076f0d7ac712",
+        "fullDeltaVersion": "094b6936d036f4aa3ff6bc183cd5eddf631817caa0e38956da1b4bc12d1f24f7",
+        "fullFusion": {
+          "bindings": [],
+          "inputPolicy": {
+            "journeyOutcomeRead": false,
+            "metricSnapshotsRead": true,
+            "traceGraphRead": true
+          },
+          "q": 1.0,
+          "selectedOperator": "getOwnerDetails",
+          "stateChanges": [],
+          "status": "no-drift"
+        },
+        "metricsOnly": {
+          "edgeBinding": {
+            "reason": "trace evidence withheld by ablation",
+            "status": "unresolved"
+          },
+          "inputPolicy": {
+            "journeyOutcomeRead": false,
+            "metricSnapshotsRead": true,
+            "traceGraphRead": false
+          },
+          "operatorSelectionAudit": [
+            {
+              "absoluteDifference": 0,
+              "decisions": 6000,
+              "eligible": 6000,
+              "operatorName": "getOwnerDetails",
+              "withinTolerance": true
+            }
+          ],
+          "runtimeParameters": {
+            "A_P": 1.0,
+            "A_V": 1.0,
+            "decisions": 6000,
+            "eligible": 6000,
+            "notPermitted": 0,
+            "permitted": 6000,
+            "permittedSuccessful": 6000,
+            "q": 1.0
+          },
+          "selectedOperator": "getOwnerDetails",
+          "stateChanges": []
+        },
+        "reportVersion": "1aa5d76cb597b5fc1a96ef152d277afe6d6487a3b9ac7b5204f8009ba89d1112",
+        "schemaVersion": "emac.evidence-source-ablations/v1",
+        "sourceIsolation": {
+          "metricsOnlyBaseContainsOnlyOperators": true,
+          "metricsOnlyTraceGraphAbsent": true,
+          "tracesOnlyBaseContainsOnlyInteractions": true,
+          "tracesOnlyMetricSnapshotsAbsent": true,
+          "verified": true
+        },
+        "tracesOnly": {
+          "inputPolicy": {
+            "journeyOutcomeRead": false,
+            "metricSnapshotsRead": false,
+            "traceGraphRead": true
+          },
+          "operator": {
+            "reason": "operator metrics withheld by ablation",
+            "status": "unresolved"
+          },
+          "suppression": {
+            "affectedEdge": null,
+            "candidates": [],
+            "status": "no-drift"
+          }
+        }
+      },
+      "comparison": {
+        "owner-history": {
+          "frozenAbsoluteError": 0.0,
+          "frozenTargetSideError": false,
+          "heldOutReliability": 1.0,
+          "manualDynamicAbsoluteError": 0.0,
+          "manualDynamicAssessmentStatus": "ASSESSED",
+          "manualDynamicReasons": [],
+          "manualDynamicTargetSideError": false,
+          "modelDiscoveredAbsoluteError": 0.0,
+          "modelDiscoveredAssessmentStatus": "ASSESSED",
+          "modelDiscoveredReason": null,
+          "modelDiscoveredTargetSideError": false
+        },
+        "owner-only": {
+          "frozenAbsoluteError": 0.0,
+          "frozenTargetSideError": false,
+          "heldOutReliability": 1.0,
+          "manualDynamicAbsoluteError": 0.0,
+          "manualDynamicAssessmentStatus": "ASSESSED",
+          "manualDynamicReasons": [],
+          "manualDynamicTargetSideError": false,
+          "modelDiscoveredAbsoluteError": 0.0,
+          "modelDiscoveredAssessmentStatus": "ASSESSED",
+          "modelDiscoveredReason": null,
+          "modelDiscoveredTargetSideError": false
+        }
+      },
+      "condition": "control",
+      "discovery": {
+        "assessmentStatus": "ASSESSED",
+        "effectiveModelVersion": "5cd1bdd52467318fbdc24c8d89980a5885772513b861d0ddfba20fc1e111fb1a",
+        "operatorBindings": [],
+        "reconciliationStatus": "identified",
+        "runtimeParameters": {
+          "A_P": 1.0,
+          "A_V": 1.0,
+          "decisions": 6000,
+          "eligible": 6000,
+          "notPermitted": 0,
+          "permitted": 6000,
+          "permittedSuccessful": 6000,
+          "q": 1.0
+        },
+        "selectedOperator": "getOwnerDetails",
+        "stateChanges": []
+      },
+      "durationSeconds": 342.429848074,
+      "elapsedSincePreconditioningSeconds": 254.59295124000005,
+      "localAvailabilitySlis": {
+        "customers": {
+          "availability": 1.0,
+          "matchedUris": [
+            "/owners/{ownerId}"
+          ],
+          "metricName": "petclinic_owner_seconds_count",
+          "successful": 6000,
+          "total": 6000
+        },
+        "gateway": {
+          "availability": 1.0,
+          "source": "status-only load record; response bodies discarded",
+          "successful": 6000,
+          "total": 6000
+        },
+        "visits": {
+          "availability": 1.0,
+          "matchedUris": [
+            "/pets/visits"
+          ],
+          "metricName": "petclinic_visit_seconds_count",
+          "successful": 6000,
+          "total": 6000
+        }
+      },
+      "negativeCases": {
+        "ambiguityReplay": {
+          "reason": "no rejected operator decisions in this condition",
+          "status": "not-applicable"
+        },
+        "baseModelVersion": "a594c8a16283d8ca732f20440347f81fb421aa03b5ff41918613076f0d7ac712",
+        "contradictionReplay": {
+          "reason": "no rejected operator decisions in this condition",
+          "status": "not-applicable"
+        },
+        "inputPolicy": {
+          "journeyOutcomeRead": false,
+          "usesFrozenPreOutcomeEvidence": true,
+          "usesProductionPipeline": true
+        },
+        "primaryCandidateDeltaVersion": "094b6936d036f4aa3ff6bc183cd5eddf631817caa0e38956da1b4bc12d1f24f7",
+        "reportVersion": "7ae503267aef25a77e4cf832416b3ef3963cd19b8dbb5d74dbe94a18b5675104",
+        "schemaVersion": "emac.negative-binding-cases/v2"
+      },
+      "robustness": {
+        "baseModelVersion": "a594c8a16283d8ca732f20440347f81fb421aa03b5ff41918613076f0d7ac712",
+        "fullDeltaVersion": "094b6936d036f4aa3ff6bc183cd5eddf631817caa0e38956da1b4bc12d1f24f7",
+        "identityRedaction": {
+          "candidateAudit": [
+            {
+              "edgeId": "api-gateway=>customers-service",
+              "metricNotPermitted": 0,
+              "missingExecutions": 0,
+              "withinTolerance": true
+            },
+            {
+              "edgeId": "api-gateway=>visits-service",
+              "metricNotPermitted": 0,
+              "missingExecutions": 0,
+              "withinTolerance": true
+            }
+          ],
+          "globalAffectedEdge": null,
+          "globalQ": 1.0,
+          "identityRemovedFromMetrics": true,
+          "identityRemovedFromTraces": true,
+          "operatorStateMixture": [
+            "CLOSED"
+          ],
+          "specificInstance": "unresolved"
+        },
+        "inputPolicy": {
+          "journeyOutcomeRead": false,
+          "usesFrozenPreOutcomeEvidence": true
+        },
+        "reportVersion": "2ba65bfaef8b0948f042748838011cc67f77ff459df4745870dc84019c5b92cd",
+        "schemaVersion": "emac.robustness-study/v1",
+        "traceSampling": {
+          "0.01": {
+            "discovery": {
+              "binding": null,
+              "falseBinding": false,
+              "status": "no-drift"
+            },
+            "graphSummary": {
+              "consideredJourneyTraces": 6000,
+              "sampledByInstance": {
+                "instance-4fbacff26b5ea156": 59
+              },
+              "sampledJourneyTraces": 59
+            }
+          },
+          "0.1": {
+            "discovery": {
+              "binding": null,
+              "falseBinding": false,
+              "status": "no-drift"
+            },
+            "graphSummary": {
+              "consideredJourneyTraces": 6000,
+              "sampledByInstance": {
+                "instance-4fbacff26b5ea156": 641,
+                "instance-e32eb8f85c565108": 9
+              },
+              "sampledJourneyTraces": 650
+            }
+          }
+        }
+      },
+      "runId": "confirmatory-pair-17-control",
+      "validity": {
+        "checks": {
+          "allEvidenceRequestsCompleted": true,
+          "allOutcomeRequestsCompleted": true,
+          "bootstrapFrozenBeforeManipulation": true,
+          "breakerOpenBudget": true,
+          "cleanGatewayResetAfterBootstrap": true,
+          "counterDenominatorMatchesEligible": true,
+          "exactOutcomeRouting": true,
+          "exactRouting": true,
+          "freezePrecedesOutcome": true,
+          "manipulationState": true,
+          "nominalControlCounts": true,
+          "preconditionDecisions": true,
+          "traceCoverageAtLeastMinimum": true,
+          "traceRunIdFilterEnforced": true,
+          "visitsHealthyAfterFault": true,
+          "zeroTimeLimiterTimeouts": true
+        },
+        "methodChecks": {
+          "ablationSourcesAreSeparated": true,
+          "ambiguityReplayNotApplicable": true,
+          "contradictionReplayNotApplicable": true,
+          "fullFusionNoFalseDelta": true,
+          "fullFusionQMatchesPrimary": true,
+          "identityRedactionLeavesInstanceUnresolved": true,
+          "identityRedactionPreservesGlobalQ": true,
+          "logicalSlotNamesAbsentFromModel": true,
+          "metricsOnlyLeavesEdgeUnresolved": true,
+          "metricsOnlyNoFalseStateDelta": true,
+          "modelApplicationChain": true,
+          "noFalseOperatorEdgeBinding": true,
+          "noFalseStateDelta": true,
+          "opaqueIdentitiesDiscovered": true,
+          "sampling10NeverFalseBinds": true,
+          "sampling1NeverFalseBinds": true,
+          "tracesOnlyLeavesOperatorUnresolved": true,
+          "tracesOnlyNoFalseSuppression": true
+        },
+        "policy": "measurement-and-intervention-only/v1",
+        "traceCoverage": {
+          "instance-4fbacff26b5ea156": 1.0,
+          "instance-e32eb8f85c565108": 1.0
+        },
+        "valid": true
+      }
+    },
+    "treatment": {
+      "ablations": {
+        "baseModelVersion": "a82b437f1457a1b0cb30b7485f463422b8de92cc5ad1b9fda1371803d767acd1",
+        "fullDeltaVersion": "890dad38e91a7a56cb3135250a2ebb29c1b26e585f4f11a0207b31c99b7a9a3b",
+        "fullFusion": {
+          "bindings": [
+            {
+              "affectedEdge": {
+                "edgeId": "api-gateway=>visits-service",
+                "operations": [
+                  "/pets/visits"
+                ],
+                "sourceService": "api-gateway",
+                "targetService": "visits-service"
+              },
+              "evidence": {
+                "absoluteDifference": 0,
+                "metricNotPermitted": 60,
+                "missingTraceExecutions": 60
+              },
+              "operatorName": "getOwnerDetails",
+              "operatorType": "circuit-breaker",
+              "serviceInstanceId": "instance-e32eb8f85c565108",
+              "serviceName": "api-gateway"
+            }
+          ],
+          "inputPolicy": {
+            "journeyOutcomeRead": false,
+            "metricSnapshotsRead": true,
+            "traceGraphRead": true
+          },
+          "q": 0.99,
+          "selectedOperator": "getOwnerDetails",
+          "stateChanges": [
+            {
+              "adapterId": "resilience4j-circuitbreaker-v1",
+              "after": "OPEN",
+              "before": "CLOSED",
+              "evidence": "runtime operator state metric",
+              "kind": "operator-state",
+              "operatorName": "getOwnerDetails",
+              "path": "operators[getOwnerDetails].instances[instance-e32eb8f85c565108].runtimeState",
+              "serviceInstanceId": "instance-e32eb8f85c565108",
+              "serviceName": "api-gateway"
+            }
+          ],
+          "status": "typed-delta"
+        },
+        "metricsOnly": {
+          "edgeBinding": {
+            "reason": "trace evidence withheld by ablation",
+            "status": "unresolved"
+          },
+          "inputPolicy": {
+            "journeyOutcomeRead": false,
+            "metricSnapshotsRead": true,
+            "traceGraphRead": false
+          },
+          "operatorSelectionAudit": [
+            {
+              "absoluteDifference": 0,
+              "decisions": 6000,
+              "eligible": 6000,
+              "operatorName": "getOwnerDetails",
+              "withinTolerance": true
+            }
+          ],
+          "runtimeParameters": {
+            "A_P": 1.0,
+            "A_V": 1.0,
+            "decisions": 6000,
+            "eligible": 6000,
+            "notPermitted": 60,
+            "permitted": 5940,
+            "permittedSuccessful": 5940,
+            "q": 0.99
+          },
+          "selectedOperator": "getOwnerDetails",
+          "stateChanges": [
+            {
+              "after": "OPEN",
+              "before": "CLOSED",
+              "operatorName": "getOwnerDetails",
+              "operatorType": "circuit-breaker",
+              "serviceInstanceId": "instance-e32eb8f85c565108",
+              "serviceName": "api-gateway"
+            }
+          ]
+        },
+        "reportVersion": "2ff05a995744c7209165b096010e9b970f70528f92df272d39a1aaf2d779feee",
+        "schemaVersion": "emac.evidence-source-ablations/v1",
+        "sourceIsolation": {
+          "metricsOnlyBaseContainsOnlyOperators": true,
+          "metricsOnlyTraceGraphAbsent": true,
+          "tracesOnlyBaseContainsOnlyInteractions": true,
+          "tracesOnlyMetricSnapshotsAbsent": true,
+          "verified": true
+        },
+        "tracesOnly": {
+          "inputPolicy": {
+            "journeyOutcomeRead": false,
+            "metricSnapshotsRead": false,
+            "traceGraphRead": true
+          },
+          "operator": {
+            "reason": "operator metrics withheld by ablation",
+            "status": "unresolved"
+          },
+          "suppression": {
+            "affectedEdge": {
+              "baselineExecutionRate": 1.0,
+              "currentExecutions": 0,
+              "currentJourneyTraces": 60,
+              "edgeId": "api-gateway=>visits-service",
+              "missingExecutions": 60,
+              "serviceInstanceId": "instance-e32eb8f85c565108",
+              "sourceService": "api-gateway",
+              "targetService": "visits-service",
+              "tolerance": 1
+            },
+            "candidates": [
+              {
+                "baselineExecutionRate": 1.0,
+                "currentExecutions": 0,
+                "currentJourneyTraces": 60,
+                "edgeId": "api-gateway=>visits-service",
+                "missingExecutions": 60,
+                "serviceInstanceId": "instance-e32eb8f85c565108",
+                "sourceService": "api-gateway",
+                "targetService": "visits-service",
+                "tolerance": 1
+              }
+            ],
+            "status": "identified"
+          }
+        }
+      },
+      "comparison": {
+        "owner-history": {
+          "frozenAbsoluteError": 0.010000000000000009,
+          "frozenTargetSideError": true,
+          "heldOutReliability": 0.99,
+          "manualDynamicAbsoluteError": 0.0,
+          "manualDynamicAssessmentStatus": "ASSESSED",
+          "manualDynamicReasons": [],
+          "manualDynamicTargetSideError": false,
+          "modelDiscoveredAbsoluteError": 0.0,
+          "modelDiscoveredAssessmentStatus": "ASSESSED",
+          "modelDiscoveredReason": null,
+          "modelDiscoveredTargetSideError": false
+        },
+        "owner-only": {
+          "frozenAbsoluteError": 0.0,
+          "frozenTargetSideError": false,
+          "heldOutReliability": 1.0,
+          "manualDynamicAbsoluteError": 0.0,
+          "manualDynamicAssessmentStatus": "ASSESSED",
+          "manualDynamicReasons": [],
+          "manualDynamicTargetSideError": false,
+          "modelDiscoveredAbsoluteError": 0.0,
+          "modelDiscoveredAssessmentStatus": "ASSESSED",
+          "modelDiscoveredReason": null,
+          "modelDiscoveredTargetSideError": false
+        }
+      },
+      "condition": "treatment",
+      "discovery": {
+        "assessmentStatus": "ASSESSED",
+        "effectiveModelVersion": "e330cc68ab27ca0f60a715a46a5edd4ded0e9f3d3d6b23d40f3cac86952251a1",
+        "operatorBindings": [
+          {
+            "affectedEdge": {
+              "edgeId": "api-gateway=>visits-service",
+              "operations": [
+                "/pets/visits"
+              ],
+              "sourceService": "api-gateway",
+              "targetService": "visits-service"
+            },
+            "evidence": {
+              "absoluteDifference": 0,
+              "metricNotPermitted": 60,
+              "missingTraceExecutions": 60
+            },
+            "operatorName": "getOwnerDetails",
+            "operatorType": "circuit-breaker",
+            "serviceInstanceId": "instance-e32eb8f85c565108",
+            "serviceName": "api-gateway"
+          }
+        ],
+        "reconciliationStatus": "identified",
+        "runtimeParameters": {
+          "A_P": 1.0,
+          "A_V": 1.0,
+          "decisions": 6000,
+          "eligible": 6000,
+          "notPermitted": 60,
+          "permitted": 5940,
+          "permittedSuccessful": 5940,
+          "q": 0.99
+        },
+        "selectedOperator": "getOwnerDetails",
+        "stateChanges": [
+          {
+            "adapterId": "resilience4j-circuitbreaker-v1",
+            "after": "OPEN",
+            "before": "CLOSED",
+            "evidence": "runtime operator state metric",
+            "kind": "operator-state",
+            "operatorName": "getOwnerDetails",
+            "path": "operators[getOwnerDetails].instances[instance-e32eb8f85c565108].runtimeState",
+            "serviceInstanceId": "instance-e32eb8f85c565108",
+            "serviceName": "api-gateway"
+          }
+        ]
+      },
+      "durationSeconds": 338.986628127,
+      "elapsedSincePreconditioningSeconds": 254.45365254,
+      "localAvailabilitySlis": {
+        "customers": {
+          "availability": 1.0,
+          "matchedUris": [
+            "/owners/{ownerId}"
+          ],
+          "metricName": "petclinic_owner_seconds_count",
+          "successful": 6000,
+          "total": 6000
+        },
+        "gateway": {
+          "availability": 1.0,
+          "source": "status-only load record; response bodies discarded",
+          "successful": 6000,
+          "total": 6000
+        },
+        "visits": {
+          "availability": 1.0,
+          "matchedUris": [
+            "/pets/visits"
+          ],
+          "metricName": "petclinic_visit_seconds_count",
+          "successful": 5940,
+          "total": 5940
+        }
+      },
+      "negativeCases": {
+        "ambiguityReplay": {
+          "audit": {
+            "candidates": [
+              {
+                "absoluteDifference": 0,
+                "baselineExecutionRate": 1.0,
+                "currentExecutions": 0,
+                "currentTraceCount": 60,
+                "edgeId": "api-gateway=>customers-service",
+                "metricNotPermitted": 60,
+                "missingExecutions": 60,
+                "sourceService": "api-gateway",
+                "targetService": "customers-service",
+                "withinTolerance": true
+              },
+              {
+                "absoluteDifference": 0,
+                "baselineExecutionRate": 1.0,
+                "currentExecutions": 0,
+                "currentTraceCount": 60,
+                "edgeId": "api-gateway=>visits-service",
+                "metricNotPermitted": 60,
+                "missingExecutions": 60,
+                "sourceService": "api-gateway",
+                "targetService": "visits-service",
+                "withinTolerance": true
+              }
+            ],
+            "operatorName": "getOwnerDetails",
+            "serviceInstanceId": "instance-e32eb8f85c565108",
+            "tolerance": 1,
+            "unique": false
+          },
+          "compilationStatus": "UNASSESSABLE",
+          "emittedBindings": [],
+          "matchingEdgeCandidates": [
+            "api-gateway=>customers-service",
+            "api-gateway=>visits-service"
+          ],
+          "metricNotPermitted": 60,
+          "pipeline": {
+            "candidateDeltaVersion": "00c3a3f503acc8d03e981e3e9cf3341beb5946471449631202f13bf80090f48a",
+            "compilationVersion": "98520f56409d30306c42c8a74ec37db8bd73c2f356ff10885766b4bb7fa9c2c0",
+            "effectiveModelVersion": "cf74653a396956af1c58ee47bb65f850762baa1f41b4393e06929585d56430af",
+            "reconciliationVersion": "01397ea24b4db9dcccedf13cd20378bff6cc83c8de1ff8bb695d7be54e544d6d"
+          },
+          "reconciliationStatus": "unresolved",
+          "serviceInstanceId": "instance-e32eb8f85c565108",
+          "status": "binding-refused",
+          "syntheticallyAmbiguousEdges": [
+            "api-gateway=>customers-service",
+            "api-gateway=>visits-service"
+          ]
+        },
+        "baseModelVersion": "a82b437f1457a1b0cb30b7485f463422b8de92cc5ad1b9fda1371803d767acd1",
+        "contradictionReplay": {
+          "affectedEdgeUnderTest": "api-gateway=>visits-service",
+          "audit": {
+            "candidates": [
+              {
+                "absoluteDifference": 60,
+                "baselineExecutionRate": 1.0,
+                "currentExecutions": 60,
+                "currentTraceCount": 60,
+                "edgeId": "api-gateway=>customers-service",
+                "metricNotPermitted": 60,
+                "missingExecutions": 0,
+                "sourceService": "api-gateway",
+                "targetService": "customers-service",
+                "withinTolerance": false
+              },
+              {
+                "absoluteDifference": 30,
+                "baselineExecutionRate": 1.0,
+                "currentExecutions": 30,
+                "currentTraceCount": 60,
+                "edgeId": "api-gateway=>visits-service",
+                "metricNotPermitted": 60,
+                "missingExecutions": 30,
+                "sourceService": "api-gateway",
+                "targetService": "visits-service",
+                "withinTolerance": false
+              }
+            ],
+            "operatorName": "getOwnerDetails",
+            "serviceInstanceId": "instance-e32eb8f85c565108",
+            "tolerance": 1,
+            "unique": false
+          },
+          "compilationStatus": "UNASSESSABLE",
+          "emittedBindings": [],
+          "matchingEdgeCandidates": [],
+          "metricNotPermitted": 60,
+          "pipeline": {
+            "candidateDeltaVersion": "725392e2bcb2550ba5d613daf7af2482ca5b289d3dd1488136202028ab48fe0c",
+            "compilationVersion": "9f2433cb4a49d2066d4d99c4abbc8ace85b94d06cfe12d844ee775264587f8cb",
+            "effectiveModelVersion": "035cb349421672223b135fecfda0de0560b0271df4b5829a14c5472d0d613d01",
+            "reconciliationVersion": "c43943cb17af32b67dcab85693fd7a5f817b205a49f63a447c118ce4bcd86543"
+          },
+          "reconciliationStatus": "contradictory",
+          "serviceInstanceId": "instance-e32eb8f85c565108",
+          "status": "binding-refused",
+          "syntheticMissingExecutions": 30
+        },
+        "inputPolicy": {
+          "journeyOutcomeRead": false,
+          "usesFrozenPreOutcomeEvidence": true,
+          "usesProductionPipeline": true
+        },
+        "primaryCandidateDeltaVersion": "890dad38e91a7a56cb3135250a2ebb29c1b26e585f4f11a0207b31c99b7a9a3b",
+        "reportVersion": "bae9f6c4b588dabee5951368d2493533e4786e73cad7b9df33615e91781d91dc",
+        "schemaVersion": "emac.negative-binding-cases/v2"
+      },
+      "robustness": {
+        "baseModelVersion": "a82b437f1457a1b0cb30b7485f463422b8de92cc5ad1b9fda1371803d767acd1",
+        "fullDeltaVersion": "890dad38e91a7a56cb3135250a2ebb29c1b26e585f4f11a0207b31c99b7a9a3b",
+        "identityRedaction": {
+          "candidateAudit": [
+            {
+              "edgeId": "api-gateway=>customers-service",
+              "metricNotPermitted": 60,
+              "missingExecutions": 0,
+              "withinTolerance": true
+            },
+            {
+              "edgeId": "api-gateway=>visits-service",
+              "metricNotPermitted": 60,
+              "missingExecutions": 60,
+              "withinTolerance": true
+            }
+          ],
+          "globalAffectedEdge": null,
+          "globalQ": 0.99,
+          "identityRemovedFromMetrics": true,
+          "identityRemovedFromTraces": true,
+          "operatorStateMixture": [
+            "CLOSED",
+            "OPEN"
+          ],
+          "specificInstance": "unresolved"
+        },
+        "inputPolicy": {
+          "journeyOutcomeRead": false,
+          "usesFrozenPreOutcomeEvidence": true
+        },
+        "reportVersion": "922b7a6b11e4580fe4d3948c807796e67fdfbf3ded0526cedc3f450a780e5d29",
+        "schemaVersion": "emac.robustness-study/v1",
+        "traceSampling": {
+          "0.01": {
+            "discovery": {
+              "binding": null,
+              "falseBinding": false,
+              "minimumSampledInstanceTraces": 3,
+              "reason": "insufficient sampled traces for rejected instance",
+              "sampledInstanceTraces": 0,
+              "serviceInstanceId": "instance-e32eb8f85c565108",
+              "status": "unresolved"
+            },
+            "graphSummary": {
+              "consideredJourneyTraces": 6000,
+              "sampledByInstance": {
+                "instance-4fbacff26b5ea156": 60
+              },
+              "sampledJourneyTraces": 60
+            }
+          },
+          "0.1": {
+            "discovery": {
+              "binding": {
+                "absoluteRateDifference": 0.0,
+                "edgeId": "api-gateway=>visits-service",
+                "metricRejectionRate": 1.0,
+                "sampledExecutions": 0,
+                "sampledInstanceTraces": 3,
+                "sampledSuppressionRate": 1.0,
+                "sourceService": "api-gateway",
+                "targetService": "visits-service",
+                "withinTolerance": true
+              },
+              "candidates": [
+                {
+                  "absoluteRateDifference": 1.0,
+                  "edgeId": "api-gateway=>customers-service",
+                  "metricRejectionRate": 1.0,
+                  "sampledExecutions": 3,
+                  "sampledInstanceTraces": 3,
+                  "sampledSuppressionRate": 0.0,
+                  "sourceService": "api-gateway",
+                  "targetService": "customers-service",
+                  "withinTolerance": false
+                },
+                {
+                  "absoluteRateDifference": 0.0,
+                  "edgeId": "api-gateway=>visits-service",
+                  "metricRejectionRate": 1.0,
+                  "sampledExecutions": 0,
+                  "sampledInstanceTraces": 3,
+                  "sampledSuppressionRate": 1.0,
+                  "sourceService": "api-gateway",
+                  "targetService": "visits-service",
+                  "withinTolerance": true
+                }
+              ],
+              "falseBinding": false,
+              "serviceInstanceId": "instance-e32eb8f85c565108",
+              "status": "recovered"
+            },
+            "graphSummary": {
+              "consideredJourneyTraces": 6000,
+              "sampledByInstance": {
+                "instance-4fbacff26b5ea156": 574,
+                "instance-e32eb8f85c565108": 3
+              },
+              "sampledJourneyTraces": 577
+            }
+          }
+        }
+      },
+      "runId": "confirmatory-pair-17-treatment",
+      "validity": {
+        "checks": {
+          "allEvidenceRequestsCompleted": true,
+          "allOutcomeRequestsCompleted": true,
+          "bootstrapFrozenBeforeManipulation": true,
+          "breakerOpenBudget": true,
+          "cleanGatewayResetAfterBootstrap": true,
+          "counterDenominatorMatchesEligible": true,
+          "exactOutcomeRouting": true,
+          "exactRouting": true,
+          "freezePrecedesOutcome": true,
+          "manipulationState": true,
+          "nominalTreatmentCounts": true,
+          "preconditionDecisions": true,
+          "traceCoverageAtLeastMinimum": true,
+          "traceRunIdFilterEnforced": true,
+          "visitsHealthyAfterFault": true,
+          "zeroTimeLimiterTimeouts": true
+        },
+        "methodChecks": {
+          "ablationSourcesAreSeparated": true,
+          "ambiguityReplayRefusesBinding": true,
+          "contradictionReplayRefusesBinding": true,
+          "exactStateDeltaRecovery": true,
+          "fullFusionQMatchesPrimary": true,
+          "fullFusionTypedRecovery": true,
+          "identityRedactionLeavesBindingUnresolved": true,
+          "identityRedactionLeavesInstanceUnresolved": true,
+          "identityRedactionPreservesGlobalQ": true,
+          "logicalSlotNamesAbsentFromModel": true,
+          "metricsOnlyLeavesEdgeUnresolved": true,
+          "metricsOnlyStateRecovery": true,
+          "modelApplicationChain": true,
+          "opaqueIdentitiesDiscovered": true,
+          "sampling10NeverFalseBinds": true,
+          "sampling1NeverFalseBinds": true,
+          "tracesOnlyEdgeRecovery": true,
+          "tracesOnlyLeavesOperatorUnresolved": true,
+          "uniqueOperatorEdgeBindingRecovery": true
+        },
+        "policy": "measurement-and-intervention-only/v1",
+        "traceCoverage": {
+          "instance-4fbacff26b5ea156": 1.0,
+          "instance-e32eb8f85c565108": 1.0
+        },
+        "valid": true
+      }
+    }
+  },
+  "localSliBalance": {
+    "services": {
+      "customers": {
+        "absoluteDifference": 0.0,
+        "balanced": true,
+        "control": 1.0,
+        "tolerance": 0.001,
+        "treatment": 1.0
+      },
+      "gateway": {
+        "absoluteDifference": 0.0,
+        "balanced": true,
+        "control": 1.0,
+        "tolerance": 0.001,
+        "treatment": 1.0
+      },
+      "visits": {
+        "absoluteDifference": 0.0,
+        "balanced": true,
+        "control": 1.0,
+        "tolerance": 0.001,
+        "treatment": 1.0
+      }
+    },
+    "valid": true
+  },
+  "pairId": "confirmatory-pair-17",
+  "primaryValid": true,
+  "secondaryAnalysisStatus": "complete",
+  "seed": 834043,
+  "valid": true
+}

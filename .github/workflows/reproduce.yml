@@ -1,0 +1,28 @@
+name: Reproduce from public dependencies
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out standalone artifact
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Build public dependencies and run a fresh pilot pair
+        timeout-minutes: 300
+        run: python3 experiment/scripts/reproduce.py --output artifacts/reproduction
+
+      - name: Upload newly generated evidence and results
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: reproduction-results
+          path: artifacts/reproduction/
+          if-no-files-found: warn
+          retention-days: 90

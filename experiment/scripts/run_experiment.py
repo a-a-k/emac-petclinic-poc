@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GitHub Actions orchestrator for the paired EmaC model-discovery experiment."""
+"""Docker Compose orchestrator for the paired EmaC model-discovery experiment."""
 
 from __future__ import annotations
 

@@ -1,0 +1,435 @@
+{
+  "baseModelVersion": "b759ed3404bf0a974d26753e5d32be0e6431c0a91eeb284c6dcfe3cb187a0e49",
+  "bindings": [
+    {
+      "affectedEdge": {
+        "edgeId": "api-gateway=>visits-service",
+        "operations": [
+          "/pets/visits"
+        ],
+        "sourceService": "api-gateway",
+        "targetService": "visits-service"
+      },
+      "evidence": {
+        "absoluteDifference": 0,
+        "metricNotPermitted": 60,
+        "missingTraceExecutions": 60
+      },
+      "operatorName": "getOwnerDetails",
+      "operatorType": "circuit-breaker",
+      "serviceInstanceId": "instance-1e012ed0e8e09bf6",
+      "serviceName": "api-gateway"
+    }
+  ],
+  "catalogVersion": "e7b22157b5b0e6abf7c151046750d0d9740a96f236215fd8a87c0f39783a979b",
+  "deltaVersion": "7595e55a885cec71a324ccfe0558eeced0f0b5735f88c735dfef2d0af557d0b4",
+  "discoveryAudit": {
+    "operatorEdgeBindings": [
+      {
+        "candidates": [
+          {
+            "absoluteDifference": 60,
+            "baselineExecutionRate": 1.0,
+            "currentExecutions": 60,
+            "currentTraceCount": 60,
+            "edgeId": "api-gateway=>customers-service",
+            "metricNotPermitted": 60,
+            "missingExecutions": 0,
+            "sourceService": "api-gateway",
+            "targetService": "customers-service",
+            "withinTolerance": false
+          },
+          {
+            "absoluteDifference": 0,
+            "baselineExecutionRate": 1.0,
+            "currentExecutions": 0,
+            "currentTraceCount": 60,
+            "edgeId": "api-gateway=>visits-service",
+            "metricNotPermitted": 60,
+            "missingExecutions": 60,
+            "sourceService": "api-gateway",
+            "targetService": "visits-service",
+            "withinTolerance": true
+          }
+        ],
+        "operatorName": "getOwnerDetails",
+        "serviceInstanceId": "instance-1e012ed0e8e09bf6",
+        "tolerance": 1,
+        "unique": true
+      }
+    ],
+    "operatorSelection": [
+      {
+        "absoluteDifference": 0,
+        "decisions": 6000,
+        "eligible": 6000,
+        "operatorName": "getOwnerDetails",
+        "withinTolerance": true
+      }
+    ]
+  },
+  "evidencePolicy": {
+    "faultManifestRead": false,
+    "outcomeRead": false,
+    "responseBodyRead": false
+  },
+  "evidenceRefs": [
+    {
+      "bytes": 672,
+      "path": "load-summary.json",
+      "sha256": "e606f7f4873ad061288a2927c0f67fb7b9b50915fee345cff08bf6d4a0c54a99"
+    },
+    {
+      "bytes": 22643,
+      "path": "snapshots/metric-source-01.end.prom",
+      "sha256": "58fd2f7d314d6ce1b979bd40d6446f71e23244fc3365c7e4d0908bf5e526511d"
+    },
+    {
+      "bytes": 22640,
+      "path": "snapshots/metric-source-01.start.prom",
+      "sha256": "e1900a9933d812733f64f867287304ff944a183ed7c0f2a5adc204041b275ddc"
+    },
+    {
+      "bytes": 23325,
+      "path": "snapshots/metric-source-02.end.prom",
+      "sha256": "5bf2f8a2112e49c64a3879232b7d2c1d805730f493ab780aed9371ee4b0b324e"
+    },
+    {
+      "bytes": 21322,
+      "path": "snapshots/metric-source-02.start.prom",
+      "sha256": "897556731931d3d6cb6a4f3085b3f798f1cc1e3c44fc3b2478ace0e8638856a3"
+    },
+    {
+      "bytes": 22824,
+      "path": "snapshots/metric-source-03.end.prom",
+      "sha256": "f9f4c1fac5885d9987220373ec41c22192028390f8fbf53aef315284d0c5dcbc"
+    },
+    {
+      "bytes": 22824,
+      "path": "snapshots/metric-source-03.start.prom",
+      "sha256": "7431084936a4c6f14c1c6352e1e65f331f6b3a30abb91bc2143b0cb4009f8a3f"
+    },
+    {
+      "bytes": 22491,
+      "path": "snapshots/metric-source-04.end.prom",
+      "sha256": "7268b3bb0b28c30ee6c65153b5ed7c2c22f8f3512aac364f708a1b3215d72d77"
+    },
+    {
+      "bytes": 22474,
+      "path": "snapshots/metric-source-04.start.prom",
+      "sha256": "4b2a1a4b4b7c5f176cc71d49e49d5f948d9f0c5e5c321ab80a544133ba335e29"
+    },
+    {
+      "bytes": 5781,
+      "path": "traces.normalized.json",
+      "sha256": "a686c01aa7760b9126ee95840e78849eeffdf025e7b274606de84baafebed964"
+    }
+  ],
+  "observedOperators": [
+    {
+      "adapterId": "resilience4j-circuitbreaker-v1",
+      "counts": {
+        "decisions": 60,
+        "notPermitted": 60,
+        "permitted": 0,
+        "permittedByKind": {
+          "failed": 0,
+          "ignored": 0,
+          "successful": 0
+        },
+        "permittedSuccessful": 0
+      },
+      "metricSource": "metric-source-01",
+      "operatorName": "getOwnerDetails",
+      "operatorType": "circuit-breaker",
+      "runtimeState": "OPEN",
+      "serviceInstanceId": "instance-1e012ed0e8e09bf6",
+      "serviceName": "api-gateway"
+    },
+    {
+      "adapterId": "resilience4j-circuitbreaker-v1",
+      "counts": {
+        "decisions": 5940,
+        "notPermitted": 0,
+        "permitted": 5940,
+        "permittedByKind": {
+          "failed": 0,
+          "ignored": 0,
+          "successful": 5940
+        },
+        "permittedSuccessful": 5940
+      },
+      "metricSource": "metric-source-02",
+      "operatorName": "getOwnerDetails",
+      "operatorType": "circuit-breaker",
+      "runtimeState": "CLOSED",
+      "serviceInstanceId": "instance-f798dff236f7c510",
+      "serviceName": "api-gateway"
+    }
+  ],
+  "observedTraceGraph": {
+    "byInstance": {
+      "instance-1e012ed0e8e09bf6": {
+        "edges": {
+          "api-gateway=>customers-service": {
+            "edgeId": "api-gateway=>customers-service",
+            "executions": 60,
+            "operations": [
+              "/owners/6"
+            ],
+            "sourceService": "api-gateway",
+            "targetService": "customers-service"
+          }
+        },
+        "journeyTraces": 60
+      },
+      "instance-f798dff236f7c510": {
+        "edges": {
+          "api-gateway=>customers-service": {
+            "edgeId": "api-gateway=>customers-service",
+            "executions": 5940,
+            "operations": [
+              "/owners/6"
+            ],
+            "sourceService": "api-gateway",
+            "targetService": "customers-service"
+          },
+          "api-gateway=>visits-service": {
+            "edgeId": "api-gateway=>visits-service",
+            "executions": 5940,
+            "operations": [
+              "/pets/visits"
+            ],
+            "sourceService": "api-gateway",
+            "targetService": "visits-service"
+          }
+        },
+        "journeyTraces": 5940
+      }
+    },
+    "interactions": [
+      {
+        "byInstance": {
+          "instance-1e012ed0e8e09bf6": {
+            "executionRate": 1.0,
+            "executions": 60,
+            "journeyTraces": 60
+          },
+          "instance-f798dff236f7c510": {
+            "executionRate": 1.0,
+            "executions": 5940,
+            "journeyTraces": 5940
+          }
+        },
+        "edgeId": "api-gateway=>customers-service",
+        "executionRate": 1.0,
+        "executions": 6000,
+        "journeyTraces": 6000,
+        "operations": [
+          "/owners/6"
+        ],
+        "sourceService": "api-gateway",
+        "targetService": "customers-service"
+      },
+      {
+        "byInstance": {
+          "instance-1e012ed0e8e09bf6": {
+            "executionRate": 0.0,
+            "executions": 0,
+            "journeyTraces": 60
+          },
+          "instance-f798dff236f7c510": {
+            "executionRate": 1.0,
+            "executions": 5940,
+            "journeyTraces": 5940
+          }
+        },
+        "edgeId": "api-gateway=>visits-service",
+        "executionRate": 0.99,
+        "executions": 5940,
+        "journeyTraces": 6000,
+        "operations": [
+          "/pets/visits"
+        ],
+        "sourceService": "api-gateway",
+        "targetService": "visits-service"
+      }
+    ],
+    "normalizedJourneyTraces": 6000,
+    "query": {
+      "chunkSeconds": 10,
+      "chunks": [
+        {
+          "endUs": 1790242396642878,
+          "index": 1,
+          "normalizedJourneyTraces": 495,
+          "querySeconds": 0.3525794020000035,
+          "rawBytes": 15773656,
+          "rawFile": "traces.raw.chunks/0001.json.gz",
+          "returnedRawTraces": 507,
+          "startUs": 1790242386642879
+        },
+        {
+          "endUs": 1790242406642878,
+          "index": 2,
+          "normalizedJourneyTraces": 500,
+          "querySeconds": 0.341073869000013,
+          "rawBytes": 15916407,
+          "rawFile": "traces.raw.chunks/0002.json.gz",
+          "returnedRawTraces": 508,
+          "startUs": 1790242396642879
+        },
+        {
+          "endUs": 1790242416642878,
+          "index": 3,
+          "normalizedJourneyTraces": 500,
+          "querySeconds": 0.3665845099999956,
+          "rawBytes": 15915043,
+          "rawFile": "traces.raw.chunks/0003.json.gz",
+          "returnedRawTraces": 508,
+          "startUs": 1790242406642879
+        },
+        {
+          "endUs": 1790242426642878,
+          "index": 4,
+          "normalizedJourneyTraces": 500,
+          "querySeconds": 0.3063417889999869,
+          "rawBytes": 15916638,
+          "rawFile": "traces.raw.chunks/0004.json.gz",
+          "returnedRawTraces": 508,
+          "startUs": 1790242416642879
+        },
+        {
+          "endUs": 1790242436642878,
+          "index": 5,
+          "normalizedJourneyTraces": 500,
+          "querySeconds": 0.35093347599996605,
+          "rawBytes": 15915535,
+          "rawFile": "traces.raw.chunks/0005.json.gz",
+          "returnedRawTraces": 508,
+          "startUs": 1790242426642879
+        },
+        {
+          "endUs": 1790242446642878,
+          "index": 6,
+          "normalizedJourneyTraces": 500,
+          "querySeconds": 0.3093659159999902,
+          "rawBytes": 15915447,
+          "rawFile": "traces.raw.chunks/0006.json.gz",
+          "returnedRawTraces": 508,
+          "startUs": 1790242436642879
+        },
+        {
+          "endUs": 1790242456642878,
+          "index": 7,
+          "normalizedJourneyTraces": 500,
+          "querySeconds": 0.33832304499998145,
+          "rawBytes": 15915794,
+          "rawFile": "traces.raw.chunks/0007.json.gz",
+          "returnedRawTraces": 508,
+          "startUs": 1790242446642879
+        },
+        {
+          "endUs": 1790242466642878,
+          "index": 8,
+          "normalizedJourneyTraces": 500,
+          "querySeconds": 0.2933369680000055,
+          "rawBytes": 15915070,
+          "rawFile": "traces.raw.chunks/0008.json.gz",
+          "returnedRawTraces": 508,
+          "startUs": 1790242456642879
+        },
+        {
+          "endUs": 1790242476642878,
+          "index": 9,
+          "normalizedJourneyTraces": 500,
+          "querySeconds": 0.3450791699999627,
+          "rawBytes": 15915873,
+          "rawFile": "traces.raw.chunks/0009.json.gz",
+          "returnedRawTraces": 508,
+          "startUs": 1790242466642879
+        },
+        {
+          "endUs": 1790242486642878,
+          "index": 10,
+          "normalizedJourneyTraces": 500,
+          "querySeconds": 0.2962852230000408,
+          "rawBytes": 15916760,
+          "rawFile": "traces.raw.chunks/0010.json.gz",
+          "returnedRawTraces": 508,
+          "startUs": 1790242476642879
+        },
+        {
+          "endUs": 1790242496642878,
+          "index": 11,
+          "normalizedJourneyTraces": 500,
+          "querySeconds": 0.33567280300002267,
+          "rawBytes": 15914369,
+          "rawFile": "traces.raw.chunks/0011.json.gz",
+          "returnedRawTraces": 508,
+          "startUs": 1790242486642879
+        },
+        {
+          "endUs": 1790242506642878,
+          "index": 12,
+          "normalizedJourneyTraces": 500,
+          "querySeconds": 0.29473483800001077,
+          "rawBytes": 15914030,
+          "rawFile": "traces.raw.chunks/0012.json.gz",
+          "returnedRawTraces": 508,
+          "startUs": 1790242496642879
+        },
+        {
+          "endUs": 1790242506833596,
+          "index": 13,
+          "normalizedJourneyTraces": 5,
+          "querySeconds": 0.025096453000003294,
+          "rawBytes": 147323,
+          "rawFile": "traces.raw.chunks/0013.json.gz",
+          "returnedRawTraces": 5,
+          "startUs": 1790242506642879
+        }
+      ],
+      "endUs": 1790242506833596,
+      "expectedRunId": "confirmatory-pair-11-treatment-evidence",
+      "limit": 6100,
+      "runIdFilterEnforced": true,
+      "service": "api-gateway",
+      "startUs": 1790242386642879
+    },
+    "returnedRawTraces": 6100,
+    "timing": {
+      "chunkCount": 13,
+      "maxChunkRawBytes": 15916760,
+      "normalizeSeconds": 0.9009815999998523,
+      "querySeconds": 3.9554074619999824,
+      "rawBytes": 190991945,
+      "rawGzipWriteSeconds": 0.5909785530000136
+    }
+  },
+  "runtimeParameters": {
+    "A_P": 1.0,
+    "A_V": 1.0,
+    "decisions": 6000,
+    "eligible": 6000,
+    "notPermitted": 60,
+    "permitted": 5940,
+    "permittedSuccessful": 5940,
+    "q": 0.99
+  },
+  "schemaVersion": "emac.candidate-model-delta/v4",
+  "selectedOperator": "getOwnerDetails",
+  "stateChanges": [
+    {
+      "adapterId": "resilience4j-circuitbreaker-v1",
+      "after": "OPEN",
+      "before": "CLOSED",
+      "evidence": "runtime operator state metric",
+      "kind": "operator-state",
+      "operatorName": "getOwnerDetails",
+      "path": "operators[getOwnerDetails].instances[instance-1e012ed0e8e09bf6].runtimeState",
+      "serviceInstanceId": "instance-1e012ed0e8e09bf6",
+      "serviceName": "api-gateway"
+    }
+  ]
+}

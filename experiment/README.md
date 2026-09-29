@@ -171,7 +171,7 @@ mapping when no permitted call remains in current traces.
 
 ## Measurement validity and method outcomes
 
-The correctness update separates `validity.checks` from
+Measurement eligibility uses `validity.checks` separately from
 `validity.methodChecks`. Eligibility checks use the evaluator's known
 intervention, raw counters and trace records after model freeze. Wrong or
 unresolved bindings, false deltas, unsuccessful negative replays and sampling
@@ -197,12 +197,9 @@ Completed secondary checks that report method failures are still complete.
 Historical inline-analysis records without a status marker require populated
 ablation, negative-case, and robustness reports in both conditions.
 
-The committed `results/fcb822c` archive remains the original experiment: its
-summary reports 20 attempted, 20 retained pairs, and zero replacements. That
-run's validity gate included recovery and secondary-analysis checks. This
-revision changes code and regression tests; it does not claim a new live run or
-alter the archived measurements. Historical result packages retain their legacy
-eligibility label when read by the revised summarizer.
+See [`../results/confirmatory`](../results/confirmatory/README.md) for the
+retained records and summary-verification commands. This directory contains
+structured reports, not the complete raw telemetry archive.
 
 ## Randomization and anti-hardcoding
 

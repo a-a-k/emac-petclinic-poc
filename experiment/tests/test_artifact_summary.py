@@ -8,7 +8,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
-from summarize_artifact_details import summarize  # noqa: E402
+from summarize_artifact_details import summarize, write_markdown  # noqa: E402
 
 
 class ArtifactSummaryTests(unittest.TestCase):
@@ -59,7 +59,14 @@ class ArtifactSummaryTests(unittest.TestCase):
                     json.dumps(delta), encoding="utf-8"
                 )
 
-            report = summarize(root, "123", 1, "a" * 40)
+            report = summarize(root, "confirmatory")
+            self.assertEqual(report["schemaVersion"], "emac.detailed-artifact-summary/v2")
+            self.assertEqual(report["source"], {"datasetId": "confirmatory"})
+            markdown = root / "report.md"
+            write_markdown(markdown, report)
+            self.assertIn("Dataset: `confirmatory`", markdown.read_text())
+            self.assertNotIn("Source run:", markdown.read_text())
+            self.assertNotIn("Experiment commit:", markdown.read_text())
             self.assertEqual(report["pairCount"], 1)
             self.assertEqual(report["conditionRunCount"], 2)
             self.assertEqual(

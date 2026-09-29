@@ -1,0 +1,21 @@
+name: Verify code and retained results
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out experiment code and results
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Verify pipeline invariants and reproduce retained summaries
+        run: python3 -m unittest discover -s experiment/tests -v

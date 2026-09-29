@@ -12,8 +12,9 @@ on:
         required: true
         default: "1"
         type: string
-      source_commit:
-        description: Exact experiment commit
+      dataset_id:
+        description: Neutral dataset label for the published report
+        default: confirmatory
         required: true
         type: string
 
@@ -43,9 +44,7 @@ jobs:
           python3 experiment/scripts/summarize_artifact_details.py
           --input collected
           --output detailed-summary
-          --source-run-id "${{ inputs.source_run_id }}"
-          --source-run-attempt "${{ inputs.source_run_attempt }}"
-          --source-commit "${{ inputs.source_commit }}"
+          --dataset-id "${{ inputs.dataset_id }}"
 
       - name: Publish detailed summary
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08

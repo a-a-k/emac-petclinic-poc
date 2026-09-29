@@ -1,0 +1,285 @@
+{
+  "allAttemptedPairIds": [
+    "confirmatory-pair-01",
+    "confirmatory-pair-02",
+    "confirmatory-pair-03",
+    "confirmatory-pair-04",
+    "confirmatory-pair-05",
+    "confirmatory-pair-06",
+    "confirmatory-pair-07",
+    "confirmatory-pair-08",
+    "confirmatory-pair-09",
+    "confirmatory-pair-10",
+    "confirmatory-pair-11",
+    "confirmatory-pair-12",
+    "confirmatory-pair-13",
+    "confirmatory-pair-14",
+    "confirmatory-pair-15",
+    "confirmatory-pair-16",
+    "confirmatory-pair-17",
+    "confirmatory-pair-18",
+    "confirmatory-pair-19",
+    "confirmatory-pair-20"
+  ],
+  "attemptedPairs": 20,
+  "complete": true,
+  "confirmatoryPairsRetained": 20,
+  "eligibilityPolicy": "measurement-and-intervention-only/v1",
+  "evidenceSourceAblations": {
+    "controls": {
+      "fullFusionNoFalseDelta": {
+        "denominator": 20,
+        "numerator": 20
+      },
+      "metricsOnlyNoFalseStateDelta": {
+        "denominator": 20,
+        "numerator": 20
+      },
+      "tracesOnlyNoFalseSuppression": {
+        "denominator": 20,
+        "numerator": 20
+      }
+    },
+    "treatments": {
+      "ambiguityReplayRefusesBinding": {
+        "denominator": 20,
+        "numerator": 20
+      },
+      "contradictionReplayRefusesBinding": {
+        "denominator": 20,
+        "numerator": 20
+      },
+      "fullFusionTypedRecovery": {
+        "denominator": 20,
+        "numerator": 20
+      },
+      "metricsOnlyStateRecovery": {
+        "denominator": 20,
+        "numerator": 20
+      },
+      "tracesOnlyEdgeRecovery": {
+        "denominator": 20,
+        "numerator": 20
+      }
+    }
+  },
+  "exactTreatmentModelRecovery": {
+    "denominator": 20,
+    "numerator": 20
+  },
+  "falseDiscoveryInControls": {
+    "denominator": 20,
+    "numerator": 0
+  },
+  "frozenTargetSideErrorsInTreatments": 20,
+  "incompleteSecondaryPairIds": [],
+  "invalidAttemptsRetained": 0,
+  "missingPrimaryPairIds": [],
+  "ownerHistoryAssessmentCoverage": {
+    "frozen": {
+      "assessed": 40,
+      "denominator": 40,
+      "unassessable": 0
+    },
+    "manualDynamic": {
+      "assessed": 40,
+      "denominator": 40,
+      "unassessable": 0
+    },
+    "modelDiscovery": {
+      "assessed": 40,
+      "denominator": 40,
+      "unassessable": 0
+    }
+  },
+  "ownerHistoryErrors": {
+    "frozen": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "manualDynamic": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "modelDiscovery": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "requestedConfirmatoryPairs": 20,
+  "retainedPairIds": [
+    "confirmatory-pair-01",
+    "confirmatory-pair-02",
+    "confirmatory-pair-03",
+    "confirmatory-pair-04",
+    "confirmatory-pair-05",
+    "confirmatory-pair-06",
+    "confirmatory-pair-07",
+    "confirmatory-pair-08",
+    "confirmatory-pair-09",
+    "confirmatory-pair-10",
+    "confirmatory-pair-11",
+    "confirmatory-pair-12",
+    "confirmatory-pair-13",
+    "confirmatory-pair-14",
+    "confirmatory-pair-15",
+    "confirmatory-pair-16",
+    "confirmatory-pair-17",
+    "confirmatory-pair-18",
+    "confirmatory-pair-19",
+    "confirmatory-pair-20"
+  ],
+  "robustness": {
+    "identityRedaction": {
+      "bindingUnresolved": 20,
+      "denominator": 20,
+      "globalQPreserved": 20
+    },
+    "traceSampling": {
+      "0.01": {
+        "controls": {
+          "denominator": 20,
+          "falseBindings": 0,
+          "noDrift": 20
+        },
+        "treatments": {
+          "denominator": 20,
+          "falseBindings": 0,
+          "recovered": 0,
+          "unresolved": 20
+        }
+      },
+      "0.1": {
+        "controls": {
+          "denominator": 20,
+          "falseBindings": 0,
+          "noDrift": 20
+        },
+        "treatments": {
+          "denominator": 20,
+          "falseBindings": 0,
+          "recovered": 20,
+          "unresolved": 0
+        }
+      }
+    }
+  },
+  "schemaVersion": "emac.discovery-report/v5",
+  "secondaryAnalysisIncompletePairs": 0,
+  "unusedValidReplacementAttempts": 0,
+  "validAttemptsAvailable": 20
+}

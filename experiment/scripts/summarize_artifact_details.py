@@ -29,9 +29,7 @@ def describe(values: list[float]) -> dict[str, object]:
 
 def summarize(
     root: Path,
-    source_run_id: str,
-    source_run_attempt: int,
-    source_commit: str,
+    dataset_id: str = "confirmatory",
 ) -> dict[str, object]:
     pair_paths = sorted(root.glob("**/confirmatory/pair-*/pair-result.json"))
     if not pair_paths:
@@ -86,13 +84,8 @@ def summarize(
             )
 
     return {
-        "schemaVersion": "emac.detailed-artifact-summary/v1",
-        "source": {
-            "repository": "a-a-k/emac-petclinic-poc",
-            "runId": source_run_id,
-            "runAttempt": source_run_attempt,
-            "experimentCommit": source_commit,
-        },
+        "schemaVersion": "emac.detailed-artifact-summary/v2",
+        "source": {"datasetId": dataset_id},
         "pairCount": len(pairs),
         "conditionRunCount": len(pairs) * 2,
         "pairIds": sorted(pair_ids),
@@ -120,8 +113,7 @@ def write_markdown(path: Path, report: dict[str, object]) -> None:
     lines = [
         "# Detailed artifact summary",
         "",
-        f"- Source run: {report['source']['runId']}",
-        f"- Experiment commit: `{report['source']['experimentCommit']}`",
+        f"- Dataset: `{report['source']['datasetId']}`",
         f"- Valid pairs: {report['pairCount']}",
         f"- Condition runs: {report['conditionRunCount']}",
         (
@@ -148,16 +140,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--source-run-id", required=True)
-    parser.add_argument("--source-run-attempt", type=int, required=True)
-    parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--dataset-id", default="confirmatory")
     args = parser.parse_args()
-    report = summarize(
-        args.input,
-        args.source_run_id,
-        args.source_run_attempt,
-        args.source_commit,
-    )
+    report = summarize(args.input, args.dataset_id)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "report.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"

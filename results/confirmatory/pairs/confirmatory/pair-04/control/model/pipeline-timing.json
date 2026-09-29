@@ -1,0 +1,9 @@
+{
+  "compilationSeconds": 0.043838498000013715,
+  "discoverySeconds": 0.0688508709999951,
+  "emacPipelineSeconds": 0.20870881100017868,
+  "manualBaselineSeconds": 0.06391379199999392,
+  "modelApplicationSeconds": 0.05367375100013305,
+  "reconciliationSeconds": 0.04234569100003682,
+  "schemaVersion": "emac.pipeline-timing/v1"
+}
