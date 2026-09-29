@@ -20,11 +20,11 @@ experimental configuration, an OpenTelemetry agent, a Spring initializer for
 unrelated eager AWS demo beans, deterministic routing and fault injection, and
 the discovery/evaluation pipeline.
 
-See [`experiment/README.md`](experiment/README.md) for the executable protocol,
+See `experiment/README.md` for the executable protocol,
 artifact boundaries, validity policy, and exact claim.
 
 Structured records from the completed study are in
-[`results/confirmatory`](results/confirmatory/README.md), with aggregate and
+`results/confirmatory/README.md`, with aggregate and
 timing reports, per-pair records, and commands to verify the summaries.
 
 ## Run the experiment yourself

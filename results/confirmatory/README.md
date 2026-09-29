@@ -4,8 +4,8 @@ Structured records from the completed confirmatory study.
 
 ## Reports
 
-- [Aggregate report](aggregate/report.md) and [machine-readable values](aggregate/report.json).
-- [Timing and local-SLI report](detailed/report.md) and [full distributions](detailed/report.json).
+- Aggregate report: `aggregate/report.md`; machine-readable values: `aggregate/report.json`.
+- Timing and local-SLI report: `detailed/report.md`; full distributions: `detailed/report.json`.
 - Per-pair records in `pairs/confirmatory/pair-01` through `pair-20`.
   Each `pair-result.json` includes both conditions, seeds and condition order,
   validity checks, held-out assessment, source ablations, negative-case replays,
@@ -35,4 +35,3 @@ lineage files are not included. The retained deltas refer to the original
 evidence by content hash; those references cannot all be resolved from this
 subset alone. Use the experiment workflow to produce a fresh complete evidence
 archive. Recomputing summaries here does not rerun discovery from raw telemetry.
-

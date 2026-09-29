@@ -197,7 +197,7 @@ Completed secondary checks that report method failures are still complete.
 Historical inline-analysis records without a status marker require populated
 ablation, negative-case, and robustness reports in both conditions.
 
-See [`../results/confirmatory`](../results/confirmatory/README.md) for the
+See `../results/confirmatory/README.md` for the
 retained records and summary-verification commands. This directory contains
 structured reports, not the complete raw telemetry archive.
 
