@@ -1,4 +1,4 @@
-"""Prepare the image build context, an offline copy, or the small reviewer checkout."""
+"""Prepare the image build context and the offline Docker archive."""
 
 import argparse
 import gzip
@@ -75,15 +75,6 @@ def write_recipe(folder):
     shutil.copyfile(ROOT / "LICENSE", folder / "LICENSE")
 
 
-def write_entry(folder):
-    (folder / "output").mkdir(parents=True, exist_ok=True)
-    for name in ("README.md", "compose.yaml", ".gitignore", "output/.gitignore"):
-        shutil.copyfile(RECIPE / "reviewer" / name, folder / name)
-    (folder / "Reproduce.cmd").write_text((RECIPE / "Reproduce.cmd").read_text(encoding="ascii"),
-                                          encoding="ascii", newline="\r\n")
-    shutil.copyfile(ROOT / "LICENSE", folder / "LICENSE")
-
-
 def make_zip(folder, archive):
     protocol = json.loads((folder / "source/experiment/protocol.json").read_bytes())
     for n in range(1, protocol["replication"]["confirmatoryPairs"] + 1):
@@ -120,7 +111,7 @@ def make_zip(folder, archive):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("source", "evidence", "runtimes", "stack", "recipe", "entry", "zip"))
+    parser.add_argument("step", choices=("source", "evidence", "runtimes", "stack", "recipe", "zip"))
     parser.add_argument("folder", type=Path)
     parser.add_argument("--evidence-input", type=Path)
     parser.add_argument("--archive", type=Path)
@@ -139,8 +130,6 @@ if __name__ == "__main__":
         export_stack(folder)
     elif args.step == "recipe":
         write_recipe(folder)
-    elif args.step == "entry":
-        write_entry(folder)
     else:
         if not args.archive:
             parser.error("--archive is required")

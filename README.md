@@ -7,19 +7,17 @@ The [recorded-data replay](experiment/scripts/review_replay.py) rebuilds the
 models from saved evidence. The [live experiment](experiment/scripts/review_live.py)
 runs fresh control and treatment measurements.
 
-Download `SEAMS2027-PetClinic-Docker.zip` from the artifact link in the paper.
-Run the following command from the extracted directory. On Windows,
-double-click `Reproduce.cmd` there.
+Download and extract this repository. With Docker running, start the demo
+from the repository root. On Windows, double-click `artifact/reviewer/Reproduce.cmd`.
 
 ```sh
-docker compose run --rm demo
+docker compose -f artifact/reviewer/compose.yaml run --rm demo
 ```
 
-The archive contains the Docker runtimes, analysis code and evidence for all
-20 pairs, plus the PetClinic and telemetry services for fresh measurements.
-See the [reviewer guide](artifact/reviewer/README.md).
-The Compose file at this development repository's root defines the underlying
-PetClinic services.
+The demo uses the bundled measurements for pair 1 and writes its report to
+`artifact/reviewer/output/`. See the [reviewer guide](artifact/reviewer/README.md)
+for the full replay and the options for collecting fresh measurements. The
+Compose file at the repository root defines the underlying PetClinic services.
 
 The artifact evaluates a narrow discovery mechanism for one supported operator
 class. EmaC bootstraps service instances, runtime operators, and executed service

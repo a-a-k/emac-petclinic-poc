@@ -5,6 +5,7 @@ import gzip
 import json
 import tempfile
 from pathlib import Path
+from zipfile import ZipFile
 
 from aggregate_pairs import aggregate, load_pairs
 from discover_model import discover_bootstrap
@@ -130,4 +131,9 @@ if __name__ == "__main__":
     parser.add_argument("--evidence", type=Path, default=ROOT / "evidence")
     parser.add_argument("--output", type=Path, default=Path("/output"))
     args = parser.parse_args()
-    run(args.mode, args.evidence, args.output)
+    if args.evidence.suffix == ".zip" and args.evidence.is_file():
+        with tempfile.TemporaryDirectory() as scratch, ZipFile(args.evidence) as archive:
+            archive.extractall(scratch)
+            run(args.mode, Path(scratch), args.output)
+    else:
+        run(args.mode, args.evidence, args.output)

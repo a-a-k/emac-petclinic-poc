@@ -1,4 +1,28 @@
-name: seams-petclinic-artifact
+name: seams-petclinic-replay
 
-include:
-  - ./package/compose.yaml
+x-replay: &replay
+  image: python:3.12.8-slim@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+  network_mode: none
+  working_dir: /study
+  environment:
+    PYTHONDONTWRITEBYTECODE: "1"
+    PYTHONUNBUFFERED: "1"
+  entrypoint: ["python", "experiment/scripts/review_replay.py"]
+
+services:
+  demo:
+    <<: *replay
+    command: ["demo", "--evidence", "/demo-evidence.zip"]
+    volumes:
+      - ../../experiment:/study/experiment:ro
+      - ../../results/confirmatory:/study/results/confirmatory:ro
+      - ./demo-evidence.zip:/demo-evidence.zip:ro
+      - ./output:/output
+  reproduce:
+    <<: *replay
+    command: ["reproduce", "--evidence", "/evidence"]
+    volumes:
+      - ../../experiment:/study/experiment:ro
+      - ../../results/confirmatory:/study/results/confirmatory:ro
+      - ./evidence:/evidence:ro
+      - ./output:/output
