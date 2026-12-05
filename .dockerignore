@@ -2,7 +2,14 @@
 !vendor/
 !vendor/application-signals-demo/
 !vendor/application-signals-demo/**
+vendor/application-signals-demo/.git
+vendor/application-signals-demo/.git/**
 !experiment/
 !experiment/docker/
 !experiment/docker/**
+!experiment/runtime-support/
+!experiment/runtime-support/**
+!experiment/scripts/
+!experiment/scripts/**
+**/__pycache__
 

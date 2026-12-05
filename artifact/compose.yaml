@@ -1,0 +1,40 @@
+name: seams-petclinic-artifact
+
+x-replay: &replay
+  platform: linux/amd64
+  build:
+    context: .
+    target: replay
+    network: none
+  image: seams-petclinic-replay:v1
+  pull_policy: build
+  network_mode: none
+  volumes:
+    - ./output:/output
+
+x-live: &live
+  platform: linux/amd64
+  build:
+    context: .
+    target: live
+    network: none
+  image: seams-petclinic-live:v1
+  pull_policy: build
+  privileged: true
+  network_mode: none
+  volumes:
+    - ./output:/output
+
+services:
+  demo:
+    <<: *replay
+    command: ["demo"]
+  reproduce:
+    <<: *replay
+    command: ["reproduce"]
+  pilot:
+    <<: *live
+    command: ["pilot"]
+  full:
+    <<: *live
+    command: ["full"]

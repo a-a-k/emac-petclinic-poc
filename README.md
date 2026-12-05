@@ -3,10 +3,23 @@
 This repository contains a reproducible feasibility experiment for EmaC
 on the AWS Application Signals fork of Spring PetClinic.
 
-The workflow definitions are included in the downloaded code. By default a
-dispatch runs one pilot pair only. The confirmatory input explicitly
-enables twenty isolated pair-level jobs after a valid pilot; it is never launched
-implicitly by a pilot-only dispatch.
+The [recorded-data replay](experiment/scripts/review_replay.py) rebuilds the
+models from saved evidence. The [live experiment](experiment/scripts/review_live.py)
+runs fresh control and treatment measurements.
+
+The [reviewer checkout template](artifact/reviewer/) currently points to a local
+Docker registry. Once the release registry is configured, run the following
+command from the reviewer checkout. On Windows, double-click `Reproduce.cmd` there.
+
+```sh
+docker compose run --rm demo
+```
+
+Compose runs the release image with the analysis code and evidence for all 20
+pairs. The live experiment has its own image containing PetClinic and the
+telemetry services. See the [reviewer guide](artifact/reviewer/README.md).
+The Compose file at this development repository's root defines the underlying
+PetClinic services.
 
 The artifact evaluates a narrow discovery mechanism for one supported operator
 class. EmaC bootstraps service instances, runtime operators, and executed service

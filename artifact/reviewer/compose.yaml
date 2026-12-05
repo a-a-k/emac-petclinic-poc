@@ -1,0 +1,31 @@
+name: petclinic-artifact
+
+x-run: &run
+  platform: linux/amd64
+  pull_policy: missing
+  network_mode: none
+  volumes:
+    - ./output:/output
+
+x-replay: &replay
+  <<: *run
+  image: ${PETCLINIC_REGISTRY:?Set the release registry in .env}/replay:v1
+
+x-live: &live
+  <<: *run
+  image: ${PETCLINIC_REGISTRY:?Set the release registry in .env}/live:v1
+  privileged: true
+
+services:
+  demo:
+    <<: *replay
+    command: ["demo"]
+  reproduce:
+    <<: *replay
+    command: ["reproduce"]
+  pilot:
+    <<: *live
+    command: ["pilot"]
+  full:
+    <<: *live
+    command: ["full"]

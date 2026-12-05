@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import uuid
 from pathlib import Path
 
@@ -18,6 +19,17 @@ BUILD_SERVICES = (
     "vets-service", "admin-server", "gateway-a", "router",
 )
 SECONDARY_STAGES = ("ablations", "negative-cases", "robustness", "finalize")
+
+
+def reviewer_output(output, mode):
+    """Give the owner of a bind-mounted output directory access to every new run."""
+    output.mkdir(parents=True, exist_ok=True)
+    directory = Path(tempfile.mkdtemp(prefix=f"{mode}-", dir=output))
+    if hasattr(os, "geteuid") and os.geteuid() == 0:
+        os.chown(directory, -1, output.stat().st_gid)
+        directory.chmod(0o2775)
+        os.umask(0o002)
+    return directory
 
 
 def execute(command, *, env=None, capture=False, check=True):

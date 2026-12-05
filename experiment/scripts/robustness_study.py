@@ -33,6 +33,7 @@ def sampled_trace_graph(
     contract: dict[str, object],
     rate: float,
     seed: int,
+    *, expected_run_id: str | None = None,
 ) -> dict[str, object]:
     if not 0.0 < rate <= 1.0:
         raise ValueError("sampling rate must be in (0, 1]")
@@ -49,7 +50,7 @@ def sampled_trace_graph(
                 continue
             if trace_id:
                 seen.add(trace_id)
-            row = normalize_trace(trace, contract)
+            row = normalize_trace(trace, contract, expected_run_id)
             if row is None:
                 continue
             considered += 1

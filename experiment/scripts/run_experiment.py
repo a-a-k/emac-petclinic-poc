@@ -376,12 +376,7 @@ def run_window(
         "responseBodiesRetained": False,
     }
     if inspect_semantics:
-        history = sum(bool(row["ownerMatches"] and row["visitMatches"]) for row in rows)
-        owner_only = sum(bool(row["ownerMatches"]) for row in rows)
-        summary["oracle"] = {
-            "owner-history": {"successful": history, "reliability": history / requests},
-            "owner-only": {"successful": owner_only, "reliability": owner_only / requests},
-        }
+        summary["oracle"] = score_outcomes(rows, requests)
         destination.parent.mkdir(parents=True, exist_ok=True)
         with gzip.open(destination.with_suffix(".ndjson.gz"), "wt", encoding="utf-8", compresslevel=1) as handle:
             for row in sorted(rows, key=lambda item: int(item.get("ordinal") or 10**12)):
@@ -927,6 +922,15 @@ def condition_validity(
         "methodChecks": method_checks,
         "traceCoverage": trace_coverage,
         "policy": "measurement-and-intervention-only/v1",
+    }
+
+
+def score_outcomes(rows, requests):
+    history = sum(bool(row["ownerMatches"] and row["visitMatches"]) for row in rows)
+    owner = sum(bool(row["ownerMatches"]) for row in rows)
+    return {
+        "owner-history": {"successful": history, "reliability": history / requests},
+        "owner-only": {"successful": owner, "reliability": owner / requests},
     }
 
 
