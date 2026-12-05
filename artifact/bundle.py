@@ -77,7 +77,7 @@ def write_recipe(folder):
 
 def write_entry(folder):
     (folder / "output").mkdir(parents=True, exist_ok=True)
-    for name in ("README.md", "compose.yaml", ".env", "output/.gitignore"):
+    for name in ("README.md", "compose.yaml", ".gitignore", "output/.gitignore"):
         shutil.copyfile(RECIPE / "reviewer" / name, folder / name)
     (folder / "Reproduce.cmd").write_text((RECIPE / "Reproduce.cmd").read_text(encoding="ascii"),
                                           encoding="ascii", newline="\r\n")

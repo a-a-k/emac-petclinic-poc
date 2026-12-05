@@ -4,13 +4,24 @@ Spring PetClinic can return a successful HTTP response with the correct owner wh
 
 ## Run the demo
 
-Start Docker with Compose and Linux containers. From the root of this repository run
+Download `SEAMS2027-PetClinic-Docker.zip` (1.46 GiB) from the artifact link in
+the paper. Start Docker with Compose and Linux/amd64 containers. Extract the
+archive into a writable directory so that `README.md` and `compose.yaml` are
+at its root. From that directory run
 
 ```sh
 docker compose run --rm demo
 ```
 
-On Windows, double-click **Reproduce.cmd**. Compose fetches the versioned Linux/amd64 image on first use. The image contains the code, measurements and reference results. The experiment runs offline once the image is available.
+On Windows, double-click **Reproduce.cmd** in the extracted directory.
+Compose builds the replay image offline using the Python runtime, code,
+measurements and reference results in the archive.
+
+To use the separate launcher repository, extract the ZIP into its `package/`
+subdirectory so that `package/compose.yaml` exists. Run the same command from
+the launcher directory, or double-click its **Reproduce.cmd** on Windows.
+This launcher uses Compose 2.20.3 or newer and writes the run output under
+`package/output/`.
 
 The terminal ends with **REPLAY OK**. Open `report.md` in the new `output/demo-*` directory to see the predictions and observed counts. The first recorded pair gives the following results.
 
@@ -33,12 +44,13 @@ Each run writes a new directory under `output/`. For a replay, `journeys.json` c
 
 ## Inspect or reuse the materials
 
-To copy the analysis source, raw evidence, reference results and pinned Java sources out of the replay image, run
+The unpacked archive contains the analysis source, raw evidence, reference
+results and pinned Java sources. `source/experiment/README.md` describes the
+protocol, and `source/experiment/journey-contract.json` defines the requirements.
+Each condition under `evidence/pair-NN/` contains the bootstrap and measurement
+metrics, raw Jaeger chunks and normalized traces. That condition's
+`outcome/oracle-summary.ndjson.gz` contains the independent response labels.
 
-```sh
-docker compose run --rm --entrypoint sh demo -c "mkdir -p /output/materials && cp -R experiment evidence results vendor compose.yaml LICENSE /output/materials/"
-```
-
-`experiment/README.md` describes the protocol. `experiment/journey-contract.json` defines the requirements. Each condition under `evidence/pair-NN/` contains the bootstrap and measurement metrics, raw Jaeger chunks and normalized traces. The independent response labels are in `outcome/oracle-summary.ndjson.gz` inside that condition.
-
-The authors' code, documentation and study data are distributed under the MIT License in `LICENSE`. The upstream PetClinic license and notices are under `vendor/application-signals-demo/` in the exported materials.
+The authors' code, documentation and study data are distributed under the
+MIT License in `LICENSE`. The upstream PetClinic license and notices are in
+`source/vendor/application-signals-demo/` in the unpacked archive.
