@@ -1,4 +1,4 @@
-"""Assemble the anonymous Docker build context from source and original experiment data."""
+"""Assemble the Docker build context from source and original experiment data."""
 
 import argparse
 import io

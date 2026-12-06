@@ -255,7 +255,7 @@ Each condition publishes:
 
 The original CI jobs also collected the resolved Compose configuration, pinned
 build inputs, dependency tree, container inspection, checkpoints, and logs.
-The Docker review archive includes the measurements, independent outcomes,
+The offline Docker archive includes the measurements, independent outcomes,
 reference results, and pinned application sources used for the offline replay.
 Running its live pilot writes new checkpoints, service logs and environment
 records for that local run.

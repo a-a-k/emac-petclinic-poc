@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 from aggregate_pairs import aggregate, load_pairs
 from discover_model import discover_bootstrap
-from reproduce import reviewer_output
+from reproduce import create_run_directory
 from robustness_study import sampled_trace_graph
 from run_experiment import (
     ADAPTERS_PATH, CONTRACT_PATH, PROTOCOL_PATH, ROOT, compare_assessments,
@@ -97,7 +97,7 @@ def run(mode, evidence, output):
     pairs = load_pairs(RECORDED / "pairs")
     required = protocol["replication"]["confirmatoryPairs"]
     require_equal(len(pairs), required, "number of archived pairs")
-    result = reviewer_output(output, mode)
+    result = create_run_directory(output, mode)
     print(f"Writing results to {result}", flush=True)
     rows = []
     selected = pairs if mode == "reproduce" else pairs[:1]

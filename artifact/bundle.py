@@ -14,9 +14,9 @@ from pathlib import Path
 from stage import ROOT, stage_evidence, stage_source
 
 RECIPE = Path(__file__).resolve().parent
-APP = "seams-review-petclinic"
+APP = "seams-petclinic"
 TAG = "v1"
-BASE_ENGINE = "seams-review-inner-engine:v1"
+BASE_ENGINE = "seams-petclinic-inner-engine:v1"
 APP_IMAGES = ("config-server", "discovery-server", "customers-service", "visits-service",
               "vets-service", "admin-server", "gateway", "experiment-python")
 EXTERNAL = {"OTELCOL_IMAGE": "collector", "JAEGER_IMAGE": "jaeger", "PROMETHEUS_IMAGE": "prometheus"}

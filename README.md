@@ -8,13 +8,13 @@ its journey estimates against recorded observations.
 
 ## Quick start
 
-1. Download the whole repository as a ZIP and extract it to a writable folder.
+1. Clone the repository or download its ZIP and extract it to a writable folder.
 2. Start Docker Desktop or Docker Engine with Compose v2 and Linux containers.
-3. On Windows, double-click [Reproduce.cmd](artifact/reviewer/Reproduce.cmd) in
-   `artifact/reviewer/`. From a terminal at the repository root, run the command below.
+3. On Windows, double-click [Reproduce.cmd](artifact/replay/Reproduce.cmd) in
+   `artifact/replay/`. From a terminal at the repository root, run the command below.
 
 ```sh
-docker compose -f artifact/reviewer/compose.yaml run --rm demo
+docker compose -f artifact/replay/compose.yaml run --rm demo
 ```
 
 Docker pulls the pinned Python image on first use. The demo runs with container
@@ -23,7 +23,7 @@ networking disabled and uses the code and evidence in the extracted repository.
 ## Expected demo result
 
 The terminal prints `REPLAY OK`. Open `report.md` under the new directory in
-`artifact/reviewer/output/demo-*/`. The adjacent `journeys.json` contains the
+`artifact/replay/output/demo-*/`. The adjacent `journeys.json` contains the
 numerical values. The demo rebuilds the two models for the first recorded pair
 and checks these four comparisons against held-out responses.
 
@@ -43,15 +43,15 @@ timing reports using the retained records for all 20 pairs.
 The full replay requires the original raw traces for all pairs. The complete
 offline artifact package contains them under `evidence/`. With those files
 available, place `pair-01/` through `pair-20/` directly in
-`artifact/reviewer/evidence/` and run from the repository root.
+`artifact/replay/evidence/` and run from the repository root.
 
 ```sh
-docker compose -f artifact/reviewer/compose.yaml run --rm reproduce
+docker compose -f artifact/replay/compose.yaml run --rm reproduce
 ```
 
 This rebuilds the trace graphs from the original Jaeger chunks, reruns discovery
 and secondary analyses, and scores 240,000 held-out responses. Results go to
-`artifact/reviewer/output/reproduce-*/`.
+`artifact/replay/output/reproduce-*/`.
 
 ## Collect fresh measurements
 
@@ -94,7 +94,7 @@ Actions enabled.
 
 | Path | Contents |
 | --- | --- |
-| [`artifact/reviewer/`](artifact/reviewer/) | Docker Compose launcher, Windows entry point and demo evidence. |
+| [`artifact/replay/`](artifact/replay/) | Docker Compose launcher, Windows entry point and demo evidence. |
 | [`experiment/`](experiment/) | Discovery, replay and live-run code, protocol, upstream pin and journey contract. |
 | [`results/confirmatory/`](results/confirmatory/) | Model deltas, per-pair records and aggregate and timing reports for all 20 pairs. |
 

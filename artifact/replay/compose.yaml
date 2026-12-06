@@ -7,7 +7,7 @@ x-replay: &replay
   environment:
     PYTHONDONTWRITEBYTECODE: "1"
     PYTHONUNBUFFERED: "1"
-  entrypoint: ["python", "experiment/scripts/review_replay.py"]
+  entrypoint: ["python", "experiment/scripts/replay_recorded.py"]
 
 services:
   demo:

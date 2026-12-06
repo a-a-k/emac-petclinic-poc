@@ -1,6 +1,6 @@
 # Docker replay files
 
-Extract the whole repository before running this launcher. The repository
+Clone or extract the whole repository before running this launcher. The repository
 README has the Docker command, expected results and full-replay instructions.
 [Quick start](../../README.md#quick-start)
 
@@ -17,4 +17,4 @@ inside that run directory. [Journey contract](../../experiment/journey-contract.
 
 The replay computes estimates before opening the `outcome/oracle-summary.ndjson.gz`
 response labels. Its aggregate report is checked against the retained records.
-[Replay source](../../experiment/scripts/review_replay.py) · [Reference results](../../results/confirmatory/README.md)
+[Replay source](../../experiment/scripts/replay_recorded.py) · [Reference results](../../results/confirmatory/README.md)

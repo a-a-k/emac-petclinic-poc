@@ -10,7 +10,7 @@ from pathlib import Path
 
 from aggregate_pairs import aggregate, load_pairs
 from plan_replacements import replacement_matrix
-from reproduce import ROOT, compose_command, pair_commands, read_lock, reviewer_output
+from reproduce import ROOT, compose_command, create_run_directory, pair_commands, read_lock
 from run_experiment import PROTOCOL_PATH, read_json, write_json, write_markdown
 
 
@@ -51,7 +51,7 @@ def confirmatory_attempt(directory, ordinal):
 
 
 def run(mode, output):
-    result = reviewer_output(output, mode)
+    result = create_run_directory(output, mode)
     print(f"Writing fresh evidence to {result}", flush=True)
     measure(result / "pilot", "pilot", 1)
     if mode == "pilot":

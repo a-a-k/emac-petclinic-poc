@@ -20,4 +20,4 @@ until docker info >/dev/null 2>&1; do
     sleep 1
 done
 docker load --input /opt/runtime/services.tar.gz
-python3 experiment/scripts/review_live.py "$@"
+python3 experiment/scripts/run_live.py "$@"

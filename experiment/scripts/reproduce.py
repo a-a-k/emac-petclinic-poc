@@ -21,7 +21,7 @@ BUILD_SERVICES = (
 SECONDARY_STAGES = ("ablations", "negative-cases", "robustness", "finalize")
 
 
-def reviewer_output(output, mode):
+def create_run_directory(output, mode):
     """Give the owner of a bind-mounted output directory access to every new run."""
     output.mkdir(parents=True, exist_ok=True)
     directory = Path(tempfile.mkdtemp(prefix=f"{mode}-", dir=output))

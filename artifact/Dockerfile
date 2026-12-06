@@ -8,7 +8,7 @@ COPY source/results/ results/
 COPY evidence/ evidence/
 COPY source/vendor/application-signals-demo/ vendor/application-signals-demo/
 COPY source/compose.yaml compose.yaml
-ENTRYPOINT ["python", "experiment/scripts/review_replay.py"]
+ENTRYPOINT ["python", "experiment/scripts/replay_recorded.py"]
 CMD ["demo"]
 
 FROM scratch AS live
